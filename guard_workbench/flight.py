@@ -76,20 +76,25 @@ class GuardDrone:
         pose = {"position": _vector(origin_north + START_NORTH_EAST[0],
                                     origin_east + START_NORTH_EAST[1], ground),
                 "orientation": {"w_val": 1.0, "x_val": 0.0, "y_val": 0.0, "z_val": 0.0}}
-        if not self.rpc.call("simSetVehiclePose", pose, True, VEHICLE_NAME):
+        if self.rpc.call("simSetVehiclePose", pose, True, VEHICLE_NAME) is False:
             raise RuntimeError("GuardDrone 初始位姿设置失败")
         self.rpc.call("simSetWind", _vector(0.0, 0.0, 0.0))
         self.rpc.call("enableApiControl", True, VEHICLE_NAME)
         if not self.rpc.call("armDisarm", True, VEHICLE_NAME):
             raise RuntimeError("GuardDrone 解锁失败")
-        self.rpc.call("simPause", True)
-        collision = self.rpc.call("simGetCollisionInfo", VEHICLE_NAME)
-        self.initial_collision_stamp = int(collision.get("time_stamp", 0)) if collision.get("has_collided") else 0
         self.rpc.call("simPause", False)
         self.rpc.call("takeoff", 20.0, VEHICLE_NAME, timeout=30)
         self.rpc.call("simPause", True)
+        collision = self.rpc.call("simGetCollisionInfo", VEHICLE_NAME)
+        if collision.get("has_collided"):
+            collider = str(collision.get("object_name") or "")
+            if collider and not collider.startswith("Ground"):
+                raise RuntimeError(f"GuardDrone 起飞阶段发生碰撞：{collider}")
+            self.initial_collision_stamp = int(collision.get("time_stamp", 0))
+        else:
+            self.initial_collision_stamp = 0
 
-        for _ in range(180):
+        for _ in range(300):
             if self.cancelled():
                 raise SimulationCancelled()
             state = self.state()

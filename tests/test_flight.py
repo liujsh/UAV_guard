@@ -27,7 +27,7 @@ class FakeRPC:
             self.failures.remove(method)
             raise RuntimeError(f"测试故障：{method}")
         if method == "simSetVehiclePose":
-            return True
+            return None
         if method == "armDisarm":
             return True
         if method == "getMultirotorState":
