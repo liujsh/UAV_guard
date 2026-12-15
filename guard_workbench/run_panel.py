@@ -30,7 +30,7 @@ def _local_time(timestamp: str) -> str:
 
 class _SimulationWorker(QThread):
     progress = Signal(int)
-    camera_frame = Signal(bytes, int)
+    camera_frame = Signal(bytes, object)
     state = Signal(dict)
 
     def __init__(self, workspace: Workspace, run: RunRecord, endpoint: AirSimEndpoint | None,
@@ -86,7 +86,7 @@ class _PreflightWorker(QThread):
 
 class RunPanel(QWidget):
     requested = Signal()
-    camera_frame = Signal(bytes, int)
+    camera_frame = Signal(bytes, object)
     run_state = Signal(dict)
     run_started = Signal(str)
     run_finished = Signal(str, str)

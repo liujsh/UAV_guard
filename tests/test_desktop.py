@@ -89,7 +89,7 @@ class DesktopTests(unittest.TestCase):
             Image.new("RGB", (16, 12), (20, 30, 40)).save(buffer, format="PNG")
             frame = buffer.getvalue()
         self.assertFalse(window.camera.show_frame(b"not-a-png"))
-        result = {"server_version": 181, "image_timestamp_ns": 123456, "frame_png": frame}
+        result = {"server_version": 181, "image_timestamp_ns": 1_797_306_787_006_172_416, "frame_png": frame}
         with patch("guard_workbench.run_panel.inspect_airsim", return_value=result) as inspect:
             window.runs.backend.setCurrentIndex(1)
             window.runs.check_button.click()
@@ -100,7 +100,7 @@ class DesktopTests(unittest.TestCase):
         self.assertIsNone(window.runs.preflight)
         self.assertIn("可连接", window.runs.connection_state.text())
         self.assertFalse(window.camera._pixmap.isNull())
-        self.assertIn("123456", window.camera.timestamp.text())
+        self.assertIn("1797306787006172416", window.camera.timestamp.text())
 
     def test_run_button_saves_edits_and_persists_worker_result(self):
         directory = self.enterContext(tempfile.TemporaryDirectory())

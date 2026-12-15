@@ -15,9 +15,10 @@ try {
         $runtime += '--add-binary', "$($file.FullName):."
     }
     if ($runtime.Count -eq 0) { throw 'PySide6 runtime DLLs are missing' }
+    $policiesDir = (Resolve-Path -LiteralPath 'guard_workbench/policies').Path
     & $Python -m PyInstaller --noconfirm --windowed --onedir --name UAVGuardWorkbench `
         --paths . --specpath build --workpath build/pyinstaller-isolated --distpath dist @runtime `
-        --add-data 'guard_workbench/policies;guard_workbench/policies' packaging/windows_entry.py
+        --add-data "$policiesDir;guard_workbench/policies" packaging/windows_entry.py
     if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed ($LASTEXITCODE)" }
 } finally {
     $env:Path = $previousPath
