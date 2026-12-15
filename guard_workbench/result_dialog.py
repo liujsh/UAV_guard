@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 )
 import pyqtgraph as pg
 
+from . import TITLE
 from .results import (
     TRAJECTORY, PredictionOverlay, Series, chart_data, export_csv, metrics, prediction_overlay,
 )
@@ -144,11 +145,14 @@ class ResultDialog(QDialog):
         super().__init__(parent)
         self.workspace = workspace
         self.runs = [run]
-        self.setWindowTitle("结果分析")
+        self.setWindowTitle(f"{TITLE} - 结果分析")
         self.resize(1100, 760)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(8)
+        title_bar = QLabel(f"{TITLE}  ·  结果分析")
+        title_bar.setObjectName("section")
+        layout.addWidget(title_bar)
         controls = QHBoxLayout()
         controls.setSpacing(6)
         self.selection = QComboBox()

@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
+from . import TITLE
 from .airsim_backend import AIRSIM_BACKEND, AirSimEndpoint, inspect_airsim, run_airsim
 from .offline import OFFLINE_BACKEND, SimulationCancelled, run_offline
 from .result_dialog import ResultDialog
@@ -421,7 +422,7 @@ class RunPanel(QWidget):
             dialog.deleteLater()
             return
         dialog = QMessageBox(self)
-        dialog.setWindowTitle("AirSim 仿真详情" if airsim else "离线仿真详情")
+        dialog.setWindowTitle(f"{TITLE} - AirSim 仿真详情" if airsim else f"{TITLE} - 离线仿真详情")
         dialog.setTextFormat(Qt.TextFormat.PlainText)
         dialog.setText("\n".join(lines))
         dialog.exec()

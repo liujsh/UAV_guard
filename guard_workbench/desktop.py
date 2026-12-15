@@ -13,15 +13,13 @@ from PySide6.QtWidgets import (
     QToolBar, QVBoxLayout, QWidget,
 )
 
+from . import APP_NAME, APP_VERSION, TITLE
 from .camera_view import CameraView
 from .run_panel import RunPanel
 from .scene_editor import SceneEditor
 from .theme import apply_theme
 from .viewport import SceneViewport
 from .workspace import Project, Workspace
-
-
-TITLE = "无人机守卫仿真工作台"
 
 
 def _label(text: str, appearance: str) -> QLabel:
@@ -470,7 +468,8 @@ def main() -> int:
     parser.add_argument("--workspace", type=Path, help="本地工作区数据库路径")
     args = parser.parse_args()
     application = QApplication([])
-    application.setApplicationName(TITLE)
+    application.setApplicationName(APP_NAME)
+    application.setApplicationVersion(APP_VERSION)
     application.setOrganizationName("UAV Guard")
     apply_theme(application)
     app_data = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppLocalDataLocation)

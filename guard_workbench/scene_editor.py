@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QSpinBox, QTabWidget, QVBoxLayout, QWidget,
 )
 
+from . import TITLE
 from .scene import Obstacle, SceneConfig
 
 
@@ -29,9 +30,12 @@ def _decimal(minimum: float, maximum: float, unit: str = "", step: float = 0.1) 
 class _ObstacleDialog(QDialog):
     def __init__(self, obstacle: Obstacle, parent: QWidget) -> None:
         super().__init__(parent)
-        self.setWindowTitle("障碍物参数")
+        self.setWindowTitle(f"{TITLE} - 障碍物参数")
         self.obstacle = obstacle
         layout = QFormLayout(self)
+        header = QLabel(f"{TITLE}  ·  障碍物参数")
+        header.setObjectName("section")
+        layout.addRow(header)
         specs = (
             ("north_m", "北向位置", -1_000, 1_000, " m"),
             ("east_m", "东向位置", -1_000, 1_000, " m"),
